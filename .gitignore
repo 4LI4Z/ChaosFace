@@ -1,5 +1,16 @@
+# macOS
 .DS_Store
+
+# Connect IQ build output
 bin/
 *.prg
+*.prg.debug.xml
 *.iq
+
+# Signing keys - never commit these
 developer_key
+*.der
+*.pem
+
+# Editor
+.vscode/
