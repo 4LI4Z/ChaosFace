@@ -8,7 +8,7 @@ Hacky Terminal-Watchface im 40C3-Styleguide (Jersey 10 + Hack). Alles in **einer
 - Lucky Cat aus dem Styleguide, winkt jede Sekunde
 - Icons und Katze liegen als Glyph-Schriften vor und werden deshalb zur Laufzeit in der gewählten Farbe gezeichnet
 - Datum (deutsch)
-- Schritte (Icon_Boot) und Body Battery (Icon_Blinkenheart + ASCII-Balken)
+- Schritte (Icon_Boot) und Uhrzeit des nächsten Kalendertermins vom Handy (Funkeln-Icon; Garmin liefert keinen Titel, Tippen auf die Zeile öffnet den Kalender der Uhr)
 - Rotierende Fußzeile (wechselt jede Minute):
   - Countdown `T-30d -> 40C3 Hamburg`, während des Congress `DAY 2/4 // be excellent`
   - 6-2-1-Regel: `6h sleep|2 meals|1 shower`

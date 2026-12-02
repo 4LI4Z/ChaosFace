@@ -17,8 +17,9 @@ class ChaosFaceApp extends Application.AppBase {
     }
 
     function getInitialView() as [Views] or [Views, InputDelegates] {
-        _view = new ChaosFaceView();
-        return [ _view as ChaosFaceView ];
+        var view = new ChaosFaceView();
+        _view = view;
+        return [ view, new ChaosFaceDelegate(view) ];
     }
 
     // color changed in Garmin Connect / Connect IQ app

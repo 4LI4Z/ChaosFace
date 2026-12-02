@@ -4,9 +4,9 @@
 
 import Toybox.ActivityMonitor;
 import Toybox.Application;
+import Toybox.Complications;
 import Toybox.Graphics;
 import Toybox.Lang;
-import Toybox.SensorHistory;
 import Toybox.System;
 import Toybox.Time;
 import Toybox.Time.Gregorian;
@@ -43,6 +43,7 @@ class ChaosFaceView extends WatchUi.WatchFace {
     const IC_POWER = "c"; // Icon_USB
     const IC_BT    = "d"; // Icon_Bitspider
     const IC_MAIL  = "e"; // Chaospost
+    const IC_NEXT  = "f"; // sparkle, next calendar event
     const CAT_UP   = "u";
     const CAT_DOWN = "d";
 
@@ -56,6 +57,9 @@ class ChaosFaceView extends WatchUi.WatchFace {
     private var _fCat;
     private var _sleeping as Boolean = false;
     private var _burnIn as Boolean = false;
+
+    // tap area of the calendar row [x, y, w, h], read by ChaosFaceDelegate
+    var eventBox as Array<Number>? = null;
 
     private var _col  as Number = 0x75B54B; // accent
     private var _mid  as Number = 0x75B54B; // ~65 % of accent
@@ -163,23 +167,25 @@ class ChaosFaceView extends WatchUi.WatchFace {
 
         // sensor block: icon + value, both lines left-aligned
         var steps = getSteps();
-        var bb = getBodyBattery();
+        var ev = getNextEvent();
         var stStr = " " + ((steps != null) ? steps.format("%05d") : "-----");
-        var bbStr = " " + ((bb != null) ? bar(bb, 8) + " " + bb.format("%02d") : "[--------] --");
+        var evStr = " NEXT " + ((ev != null) ? ev : "--:--");
         var i1 = dc.getTextWidthInPixels(IC_STEPS, _fIcon);
-        var i2 = dc.getTextWidthInPixels(IC_HEART, _fIcon);
+        var i2 = dc.getTextWidthInPixels(IC_NEXT, _fIcon);
         var iw = (i1 > i2) ? i1 : i2;
         var t1 = dc.getTextWidthInPixels(stStr, _fData);
-        var t2 = dc.getTextWidthInPixels(bbStr, _fData);
+        var t2 = dc.getTextWidthInPixels(evStr, _fData);
         var x0 = cx - (iw + ((t1 > t2) ? t1 : t2)) / 2;
         var y1 = (h * 0.73).toNumber();
         var y2 = (h * 0.795).toNumber();
         var lj = Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER;
         dc.setColor(_col, Graphics.COLOR_TRANSPARENT);
         dc.drawText(x0 + (iw - i1) / 2, y1, _fIcon, IC_STEPS, lj);
-        dc.drawText(x0 + (iw - i2) / 2, y2, _fIcon, IC_HEART, lj);
+        dc.drawText(x0 + (iw - i2) / 2, y2, _fIcon, IC_NEXT, lj);
         dc.drawText(x0 + iw, y1, _fData, stStr, lj);
-        dc.drawText(x0 + iw, y2, _fData, bbStr, lj);
+        dc.drawText(x0 + iw, y2, _fData, evStr, lj);
+        var rowH = y2 - y1;
+        eventBox = [x0, y2 - rowH / 2, iw + t2, rowH];
 
         // congress status / survival tips, rotating every minute
         dc.setColor(_col, Graphics.COLOR_TRANSPARENT);
@@ -226,28 +232,19 @@ class ChaosFaceView extends WatchUi.WatchFace {
         return (info != null) ? info.steps : null;
     }
 
-    private function getBodyBattery() as Number? {
-        if ((Toybox has :SensorHistory) && (SensorHistory has :getBodyBatteryHistory)) {
-            var it = SensorHistory.getBodyBatteryHistory({:period => 1, :order => SensorHistory.ORDER_NEWEST_FIRST});
-            if (it != null) {
-                var sample = it.next();
-                if (sample != null && sample.data != null) {
-                    return (sample.data as Numeric).toNumber();
+    // time of the next phone-calendar event (Garmin gives no title), or null
+    private function getNextEvent() as String? {
+        if (Toybox has :Complications) {
+            try {
+                var c = Complications.getComplication(
+                    new Complications.Id(Complications.COMPLICATION_TYPE_CALENDAR_EVENTS));
+                if (c.value instanceof String) {
+                    return c.value as String;
                 }
+            } catch (e) {
             }
         }
         return null;
-    }
-
-    private function bar(value as Number, len as Number) as String {
-        var filled = (value * len + 50) / 100;
-        if (filled > len) { filled = len; }
-        if (filled < 0) { filled = 0; }
-        var s = "[";
-        for (var i = 0; i < len; i++) {
-            s += (i < filled) ? "#" : "-";
-        }
-        return s + "]";
     }
 
     // scales an RGB color to pct percent brightness
