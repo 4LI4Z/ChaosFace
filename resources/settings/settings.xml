@@ -1,0 +1,17 @@
+<settings>
+    <setting propertyKey="@Properties.AccentColor" title="@Strings.ColorTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.Color0</listEntry>
+            <listEntry value="1">@Strings.Color1</listEntry>
+            <listEntry value="2">@Strings.Color2</listEntry>
+            <listEntry value="3">@Strings.Color3</listEntry>
+            <listEntry value="4">@Strings.Color4</listEntry>
+            <listEntry value="5">@Strings.Color5</listEntry>
+            <listEntry value="6">@Strings.Color6</listEntry>
+            <listEntry value="7">@Strings.Color7</listEntry>
+            <listEntry value="8">@Strings.Color8</listEntry>
+            <listEntry value="9">@Strings.Color9</listEntry>
+            <listEntry value="10">@Strings.Color10</listEntry>
+        </settingConfig>
+    </setting>
+</settings>

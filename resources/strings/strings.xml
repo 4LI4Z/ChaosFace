@@ -1,0 +1,15 @@
+<strings>
+    <string id="AppName">40C3 Model Citizen</string>
+    <string id="ColorTitle">Farbe</string>
+    <string id="Color0">0 Grün (#75B54B)</string>
+    <string id="Color1">A Hell (#DFEED5)</string>
+    <string id="Color2">1 Türkis (#13AEA3)</string>
+    <string id="Color3">2 Lavendel (#999FCD)</string>
+    <string id="Color4">3 Flieder (#B78FBF)</string>
+    <string id="Color5">4 Pink (#EB5D9D)</string>
+    <string id="Color6">5 Rosé (#EB6F83)</string>
+    <string id="Color7">6 Orange (#F28931)</string>
+    <string id="Color8">7 Gelb (#FAB93E)</string>
+    <string id="Color9">8 Salbei (#7EAE83)</string>
+    <string id="Color10">10 Taupe (#B69D93)</string>
+</strings>
