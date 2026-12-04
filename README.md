@@ -1,5 +1,9 @@
 # 40C3 Model Citizen – Garmin Watch Face
 
+<p align="center">
+  <img src="docs/chaosface.gif" width="360" alt="ChaosFace in the Connect IQ simulator on a black fēnix 9 Pro 47 mm, cycling through accent colors while the Lucky Cat waves">
+</p>
+
 A hacky terminal-style watch face for Garmin Connect IQ, styled after the 40C3 style guide (Jersey 10 + Hack). Everything is drawn in a **single** color from the 40C3 palette. You can pick one of 11 colors in the watch face's settings in the Garmin Connect / Connect IQ app.
 
 > Unofficial fan project. Not affiliated with or endorsed by the Chaos Computer Club (CCC).
