@@ -1,0 +1,10 @@
+<fonts>
+    <font id="TimeFont" filename="timefont.fnt" antialias="true"/>
+    <font id="AodFont" filename="aodfont.fnt" antialias="true"/>
+    <font id="HeadFont" filename="headfont.fnt" antialias="true"/>
+    <font id="DataFont" filename="datafont.fnt" antialias="true"/>
+    <font id="SmallFont" filename="smallfont.fnt" antialias="true"/>
+    <font id="IconFont" filename="iconfont.fnt" antialias="true"/>
+    <font id="IconSmall" filename="iconsmall.fnt" antialias="true"/>
+    <font id="CatFont" filename="catfont.fnt" antialias="true"/>
+</fonts>

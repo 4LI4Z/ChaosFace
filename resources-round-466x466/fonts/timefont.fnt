@@ -1,0 +1,22 @@
+info face="Jersey10" size=185 bold=0 italic=0 charset="" unicode=1 stretchH=100 smooth=1 aa=1 padding=0,0,0,0 spacing=1,1
+common lineHeight=105 base=102 scaleW=512 scaleH=512 pages=1 packed=0
+page id=0 file="timefont.png"
+chars count=18
+char id=48 x=1 y=1 width=69 height=99 xoffset=0 yoffset=3 xadvance=69 page=0 chnl=15
+char id=49 x=72 y=1 width=40 height=99 xoffset=0 yoffset=3 xadvance=40 page=0 chnl=15
+char id=50 x=114 y=1 width=79 height=99 xoffset=0 yoffset=3 xadvance=79 page=0 chnl=15
+char id=51 x=195 y=1 width=79 height=99 xoffset=0 yoffset=3 xadvance=79 page=0 chnl=15
+char id=52 x=276 y=1 width=69 height=99 xoffset=0 yoffset=3 xadvance=69 page=0 chnl=15
+char id=53 x=347 y=1 width=69 height=99 xoffset=0 yoffset=3 xadvance=69 page=0 chnl=15
+char id=54 x=418 y=1 width=79 height=99 xoffset=0 yoffset=3 xadvance=79 page=0 chnl=15
+char id=55 x=1 y=102 width=69 height=99 xoffset=0 yoffset=3 xadvance=69 page=0 chnl=15
+char id=56 x=72 y=102 width=79 height=99 xoffset=0 yoffset=3 xadvance=79 page=0 chnl=15
+char id=57 x=153 y=102 width=79 height=99 xoffset=0 yoffset=3 xadvance=79 page=0 chnl=15
+char id=65 x=234 y=102 width=79 height=99 xoffset=0 yoffset=3 xadvance=79 page=0 chnl=15
+char id=66 x=315 y=102 width=79 height=99 xoffset=0 yoffset=3 xadvance=79 page=0 chnl=15
+char id=67 x=396 y=102 width=79 height=99 xoffset=0 yoffset=3 xadvance=79 page=0 chnl=15
+char id=68 x=1 y=203 width=79 height=99 xoffset=0 yoffset=3 xadvance=79 page=0 chnl=15
+char id=69 x=82 y=203 width=69 height=99 xoffset=0 yoffset=3 xadvance=69 page=0 chnl=15
+char id=70 x=153 y=203 width=69 height=99 xoffset=0 yoffset=3 xadvance=69 page=0 chnl=15
+char id=58 x=224 y=203 width=30 height=79 xoffset=0 yoffset=23 xadvance=30 page=0 chnl=15
+char id=32 x=256 y=203 width=40 height=1 xoffset=0 yoffset=102 xadvance=40 page=0 chnl=15
