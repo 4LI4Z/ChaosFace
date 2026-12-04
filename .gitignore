@@ -14,3 +14,6 @@ developer_key
 
 # Editor
 .vscode/
+
+# QA screenshots (tools/qa_gifs.py)
+qa/
